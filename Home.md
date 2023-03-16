@@ -1,3 +1,55 @@
+# Why Hippo Mocks
+# Does it work for me?
+Whether the syntax is the one you prefer is a personal choice, for which we have a comparison. Whether it can work on your platform is a technical issue, for which we have an overview.
+# Why the name Hippo Mocks
+In creating Hippo Mocks we took the syntax of [Rhino Mocks](http://ayende.com/projects/rhino-mocks.aspx) as a guideline for a clear and readable syntax. We chose a different name from Rhino Mocks as we're not associated with Ayende (the author of ) and it would be an infringement on the name of Rhino Mocks to pretend to have something directly to do with it. On the other hand, we do have the same approach to the same problem, resulting in much the same solution. In an analogy to CppUnit with JUnit, we chose a relatable but different name.
+
+# Why create Hippo Mocks
+There does not appear to be an easily usable mocking framework for C++ that allows you to instantiate derived types whilst making your test, without explicitly writing a few classes to do so. As this is prohibited by the language itself, it's understandable. It still is a much better way to do mocking and since it is technically possible (at least in Visual Studio and GCC), there should be a proper framework for doing so.
+
+# Why use Hippo Mocks
+Since mocking frameworks all differ in syntax and thought patterns for use, you will find one of many to be most suitable for you, and not necessarily the one we made. Other mocking frameworks you may want to consider:
+
+* [Amop](http://code.google.com/p/amop/)
+* [MockPP](http://mockpp.sourceforge.net/)
+* [MockitoPP](http://code.google.com/p/mockitopp/)
+* [The Google mocking framework](http://code.google.com/p/googlemock/)
+* [MockItNow](http://code.google.com/p/mockitnow/)
+* [M0cxx0r](http://code.google.com/p/m0cxx0r/)
+* [Moxy](http://www.atomicobject.com/pages/Moxy+Code+Generator)
+
+There are a few reasons why you may prefer Hippo Mocks:
+
+* There are multiple developers maintaining it
+* It is a single header file which makes including it in your project trivial
+* The syntax matches the way you think about mocks, with very few compromises
+* It has unit tests itself that run both on GCC (tested with at least 3.4 and 4.3) and on Visual Studio (tested with 2008 / 9.0)
+* It is full featured and supports everything we have used so far when mocking, which includes a few features not found elsewhere
+* Only found combined in Hippo Mocks:
+  * 1024 virtual functions per object (up to, that is)
+  * 16 arguments that are type-safely handled (or infinite, if you use the C++0x version)
+  * Type-safe return values
+  * Type-safe exceptions
+  * Arbitrary order specifications, with syntax limitations to prevent (and explain to you) loops in the call requirements you're trying to specify
+  * Callback-style replacements for the complex or unspecifiable cases
+  * Purely constructive syntax - if you don't need a given aspect of a call, you don't specify it.
+  * Single header file - no library logic, no duplicate definitions.
+
+
+# Why use mocks in your tests
+* [Should we use a mocking framework](http://icoder.wordpress.com/2007/07/29/should-we-use-a-mocking-framework/)
+* [When to use mocks](http://www.infoq.com/news/2008/06/mocks-q-of-when)
+* [Mock roles, not objects [PDF]](http://www.mockobjects.com/files/mockrolesnotobjects.pdf)
+* [Using mock objects effectively](http://www.developertesting.com/archives/month200503/20050311-UsingMockObjectsEffectively.html)
+
+Our opinion is that you use mocks to "fake" or hide the rest of your system in the same way you use headers to hide the knowledge of the implementation of classes. You would then also use mocks every time you use headers - IE, around the borders of each class under test. This makes the test rely solely on the behavior of the class you're testing. That means that when the test breaks, only the class under test needs to be considered.
+
+# Who made Hippo Mocks
+We are Mike Looijmans and [Peter Bindels](mailto:dascandy@gmail.com), both working at [Topic Automatisering](http://www.topic.nl/). We decided that replacing functionality for the purposes of testing easily should be a base construct that is publicly available to everybody. Hence we created Hippo Mocks.
+
+# What license do you release it under?
+We've decided to release it under the LGPL license. This license, in short, allows you to use it like the GPL would, with the exception that your software does not become GPLed by doing so. You are still strongly encouraged to send back changes you make.
+
 # Basic usage
 Say, we have a class called Foo.
 
